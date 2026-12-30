@@ -1,0 +1,15 @@
+[package]
+name = "oberton"
+version = "1.0.0"
+edition = "2021"
+description = "Oberton — djembe practice and spatial sound"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+strip = true

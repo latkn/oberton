@@ -1,0 +1,34 @@
+#teacher-sounds{gap:6px;min-height:32px;border-radius:7px;white-space:nowrap}
+#teacher-sounds:hover,#teacher-sounds:focus-visible{color:var(--gold)}
+#teacher-sounds i[data-icon=down]{display:flex}
+#teacher-sounds i[data-icon=down] svg{width:14px;height:14px}
+#dialog:has(#sound-examples){width:min(468px,94vw);max-height:94dvh}
+#sound-examples .segmented{grid-template-columns:1fr 1fr;--accent:var(--gold)}
+#sound-examples .segmented button{font-size:14px}
+#voice-help{margin:10px 0 16px}
+.sound-example{display:grid;grid-template-columns:auto 1fr auto auto;text-align:left;gap:12px;width:100%;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:#191a1f}
+.sound-example .mark{font-size:18px}
+.sound-example b{font-size:17px;font-weight:600;color:var(--hit)}
+.sound-example small{display:block;color:#b9b8bf;font-weight:400;font-size:13px;margin-top:3px}
+.sound-example i:last-child{color:var(--hit)}
+.sound-example svg{width:16px;height:16px}
+.sound-example:hover,.sound-example:focus-visible{border-color:color-mix(in srgb,var(--hit) 45%,transparent)}
+.sound-example.sounding{background:color-mix(in srgb,var(--hit) 14%,#191a1f);border-color:var(--hit)}
+.sound-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}
+.sound-actions .pill{color:var(--gold);height:44px;border-color:#eab97c54;background:#eab97c0c;padding:0 6px;gap:6px;font-size:14px}
+.sound-actions .pill:hover{background:#eab97c1a}
+.sound-actions svg{width:17px;height:17px}
+#sound-turn{text-align:center;font-size:21px;font-weight:600;line-height:36px;margin-bottom:8px;height:36px;color:var(--gold)}
+#sound-turn.mine{color:var(--mint)}
+#sound-advice{font-size:13px;color:#b9b8bf}
+@media(max-width:500px){
+  #dialog:has(#sound-examples){padding:15px}
+  .sound-example{grid-template-columns:auto 1fr auto;gap:8px;padding:10px}
+  .sound-example kbd{display:none}
+  #teacher-sounds{gap:2px;min-height:24px}
+  #teacher-sounds i[data-icon=down] svg{width:11px}
+}
+@media(max-width:425px){
+  .sound-actions .pill{font-size:13px;line-height:1.15;white-space:normal}
+  .sound-actions i{display:none}
+}

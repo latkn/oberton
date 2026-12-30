@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Oberton",
+  "version": "../package.json",
+  "identifier": "app.oberton.djembe",
+  "build": {
+    "beforeDevCommand": "npm run build:desktop",
+    "beforeBuildCommand": "npm run build:desktop",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "label": "main",
+      "title": "Обертон",
+      "width": 1280,
+      "height": 800,
+      "minWidth": 740,
+      "minHeight": 540,
+      "center": true,
+      "maximized": true,
+      "backgroundColor": "#121317"
+    }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' blob: data:; worker-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Oberton",
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Russian", "English"],
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

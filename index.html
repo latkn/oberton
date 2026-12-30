@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151518">
+  <title>Обертон · Джембе и атмосферы</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="comparison.css">
+  <link rel="stylesheet" href="pace.css">
+  <link rel="stylesheet" href="sounds.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 36" width="42" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 18h3m32 0h3M8 13v10m5-15v20m5-25v30m6-29v28m5-23v18m5-13v8"/>
+        <ellipse cx="21" cy="18" rx="18" ry="9" stroke-width="1.25" transform="rotate(-32 21 18)"/>
+      </svg>Обертон
+    </div>
+    <nav id="workspace" aria-label="Режим игры" class="segmented">
+      <button id="practice" aria-pressed="false" aria-controls="guide" aria-keyshortcuts="g" title="Самоучитель джембе · G">Учиться</button>
+      <button id="jam" aria-pressed="true" aria-controls="map" title="Свободный джем · G">Джем</button>
+    </nav>
+    <div class="presets">
+      <button id="scenes" class="pill" aria-haspopup="dialog"><i data-icon="layers"></i><span id="scene">Ночной ритуал</span><i data-icon="down"></i></button>
+      <button id="save" class="quiet" title="Сохранить атмосферу" aria-label="Сохранить атмосферу"><i data-icon="save"></i><span>Сохранить</span></button>
+    </div>
+    <div class="head-tools">
+      <button id="shortcuts" class="quiet" title="Клавиши · K" aria-label="Подсказки по клавишам" aria-keyshortcuts="k" aria-haspopup="dialog"><i data-icon="keys"></i><span>Клавиши</span></button>
+      <div class="mic-tools">
+        <button id="listen" aria-pressed="false" title="Включить микрофон" aria-label="Включить микрофон"><i data-icon="mic"></i><span>Микрофон</span></button>
+        <button id="mic-options" title="Настройки микрофона" aria-label="Настройки микрофона"><i data-icon="down"></i></button>
+      </div>
+      <button id="routing" class="quiet" aria-label="Настроить вывод звука" title="Вывод звука"><i data-icon="phones"></i><span>Наушники</span><i data-icon="down"></i></button>
+      <button id="help" class="quiet square" title="Как играть" aria-label="Как играть"><i data-icon="question"></i></button>
+    </div>
+  </header>
+  <main>
+    <section class="mixer">
+      <div class="section-title"><h2>Атмосфера</h2>
+        <span class="key-pair" title="Выбрать предыдущий или следующий слой"><kbd data-key="ArrowUp">↑</kbd><kbd data-key="ArrowDown">↓</kbd></span>
+        <button class="quiet square" id="reset" title="Вернуть исходные настройки атмосферы" aria-label="Вернуть исходные настройки атмосферы"><i data-icon="undo"></i></button>
+      </div>
+      <div id="tracks"></div>
+    </section>
+    <section class="stage" aria-label="Джембе и пространство">
+      <div id="chaos-pad">
+        <button id="chaos" aria-pressed="false" aria-keyshortcuts="b" title="Случайное движение всех слоёв · B">
+          <i data-icon="shuffle"></i>Хаос<kbd class="deck-key" data-key="KeyB">B</kbd>
+        </button>
+        <button id="chaos-settings" aria-label="Настроить силу хаоса" title="Сила хаоса" aria-haspopup="dialog"><i data-icon="down"></i></button>
+      </div>
+      <div id="jam-lesson">
+        <button id="jam-voice" hidden aria-pressed="false"><i data-icon="drum"></i><span></span><i data-icon="volume"></i></button>
+        <button id="jam-hints" aria-pressed="false" title="Показать рисунок из урока"><i data-icon="guide"></i>Мой ритм</button>
+      </div>
+      <div id="jam-strip" hidden></div>
+      <section id="guide" aria-label="Самоучитель джембе" hidden>
+        <div class="lesson-head">
+          <label class="exercise"><span id="lesson-level"></span><select id="guide-source" aria-label="Рисунок джембе"></select></label>
+          <div id="lesson-mode" class="segmented" role="group" aria-label="Пять шагов от примера к импровизации">
+            <button data-lesson="listen">Слушать</button>
+            <button data-lesson="together">Вместе</button>
+            <button data-lesson="call">Перекличка</button>
+            <button data-lesson="solo">Сам</button>
+            <button data-lesson="free">Импровизация</button>
+          </div>
+          <button id="graduate" class="pill" title="Сыграть весь рисунок в полном темпе с выбранной атмосферой">Перейти в джем <i data-icon="forward"></i></button>
+        </div>
+        <div id="pace" role="group" aria-label="Разучивание по шагам">
+          <button id="pace-switch" role="switch" aria-checked="true" title="Пример, медленная игра и постепенное ускорение"><span class="switch"></span>По шагам</button>
+          <div id="pace-stages" role="group" aria-label="Выбери этап и темп в ударах в минуту"></div>
+          <span id="pace-manual" hidden>Ручной темп</span>
+          <button id="pace-hold" aria-pressed="false" aria-keyshortcuts="p" title="Повторять этот этап · P"><i data-icon="repeat"></i><span>Закрепить шаг</span><kbd>P</kbd></button>
+        </div>
+        <div class="lesson-focus" tabindex="-1">
+          <div class="focus-head">
+            <div class="focus-transport">
+              <button id="focus-play" aria-label="Играть" aria-keyshortcuts="Space" title="Играть или остановить · Пробел"><i data-icon="play"></i></button>
+              <span id="focus-speed"></span>
+            </div>
+            <button id="view-angle" aria-keyshortcuts="v" aria-controls="skin" title="Сменить ракурс · V">
+              <i data-icon="eye"></i><span>От первого лица</span><kbd aria-hidden="true">V</kbd>
+            </button>
+            <div id="phase" role="status"></div>
+            <button id="drum-screen" aria-controls="guide-stage" aria-keyshortcuts="f" title="Барабан на весь экран · F" aria-label="Барабан на весь экран">
+              <i data-icon="expand"></i><span>На весь экран</span><kbd aria-hidden="true">F</kbd>
+            </button>
+          </div>
+          <div id="guide-stage">
+            <div id="skin">
+              <canvas id="player-hide" aria-hidden="true"></canvas>
+              <canvas id="player-hands" aria-hidden="true"></canvas>
+              <svg viewBox="-160 -160 320 320" id="skin-art" aria-hidden="true"></svg>
+              <svg viewBox="-160 -160 320 320" id="placement" aria-hidden="true"></svg>
+              <div id="guide-cue" aria-hidden="true"><small></small><strong></strong></div>
+              <button id="guide-start" title="Играть · Пробел"><i data-icon="play"></i>Начать</button>
+            </div>
+          </div>
+          <div id="lesson-hint"></div>
+        </div>
+        <div class="score">
+          <div class="score-line">
+            <span id="guide-bar"></span>
+            <div class="legend">
+              <button data-preview="B" title="Бас · до старта покажу удар медленно"><i class="mark bass"></i>Бум<span> · в центр</span></button>
+              <button data-preview="T" title="Открытый тон · до старта покажу удар медленно"><i class="mark edge"></i>Так<span> · у края</span></button>
+              <button data-preview="S" title="Слап · до старта покажу удар медленно"><i class="mark slap"></i>Слап</button>
+              <span>— пауза</span>
+              <button id="technique" aria-haspopup="dialog" title="Как извлечь три звука"><i data-icon="question"></i>Техника</button>
+            </div>
+            <span id="guide-round"></span>
+          </div>
+          <div id="guide-track" aria-label="Рисунок по восьмым" role="group"></div>
+          <div id="guide-progress"></div>
+        </div>
+        <div class="lesson-tools">
+          <div class="lesson-length">
+            <button id="repeat" role="switch" aria-label="Зациклить рисунок" aria-keyshortcuts="o" aria-checked="true" title="Зациклить рисунок или сыграть один раз · O"><i data-icon="repeat"></i><span>По кругу</span></button>
+            <select id="bars" aria-label="Длина рисунка"><option value="1">1 такт</option><option value="2">2 такта</option><option value="4">4 такта</option></select>
+          </div>
+          <div class="lesson-tempo">
+            <label for="lesson-bpm">Темп</label>
+            <button class="quiet" id="lesson-slower" aria-label="Уменьшить темп"><i data-icon="minus"></i></button>
+            <input id="lesson-bpm" type="range" min="45" max="175">
+            <button class="quiet" id="lesson-faster" aria-label="Увеличить темп"><i data-icon="plus"></i></button>
+            <output id="lesson-speed" for="lesson-bpm"></output>
+          </div>
+          <div class="segmented" id="hand-filter" role="group" aria-label="Какую руку разучивать">
+            <button data-part="L" aria-keyshortcuts="a" title="Только левая · A"><kbd aria-hidden="true">A</kbd>Левая</button>
+            <button data-part="both" aria-keyshortcuts="s" title="Обе руки · S"><kbd aria-hidden="true">S</kbd>Обе руки</button>
+            <button data-part="R" aria-keyshortcuts="d" title="Только правая · D"><kbd aria-hidden="true">D</kbd>Правая</button>
+          </div>
+          <label class="hand-choice" title="Поменять руки местами · H">Ведущая<select id="first-hand" aria-keyshortcuts="h"><option value="R">Правая</option><option value="L">Левая</option></select></label>
+        </div>
+      </section>
+      <div id="map">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <canvas id="waves" aria-hidden="true"></canvas>
+        <div id="drum"><i data-icon="drum"></i></div>
+        <div class="direction front">Спереди</div>
+        <div class="direction rear">Сзади</div>
+        <div id="sources"></div>
+      </div>
+      <div class="hint" id="hint"><i data-icon="drag"></i><span>Перетаскивай звуки по кругу</span></div>
+      <button id="response" hidden aria-label="Настройки микрофона и реакции">
+        <span class="meter-in"><b></b></span><span id="feedback"></span><i data-icon="tune"></i>
+      </button>
+      <div class="groove" aria-label="Аккомпанемент">
+        <div class="backing-label">Аккомпанемент</div>
+        <div class="groove-bar">
+          <button id="beat" role="switch" aria-checked="false" aria-label="Включить ритм" aria-keyshortcuts="r"><span class="switch"></span>Ритм<kbd class="deck-key" data-key="KeyR">R</kbd></button>
+          <button id="pattern" title="Выбрать ритм, мелодию и громкость"><span><span id="pattern-name">Ровный шейкер</span><small id="phrase" hidden></small></span><i data-icon="down"></i></button>
+          <div class="stepper tempo">
+            <span id="tap-hint" hidden></span>
+            <button id="slower" title="Медленнее" aria-label="Медленнее"><i data-icon="minus"></i></button>
+            <button id="bpm" title="Настроить темп" aria-label="Настроить темп">80</button>
+            <button id="faster" title="Быстрее" aria-label="Быстрее"><i data-icon="plus"></i></button>
+          </div>
+          <button id="beat-options" title="Настройки ритма" aria-label="Настройки ритма"><i data-icon="tune"></i></button>
+        </div>
+        <div class="count" aria-hidden="true"><span>1</span><b></b><span>2</span><b></b><span>3</span><b></b><span>4</span><b></b></div>
+      </div>
+    </section>
+    <aside id="editor">
+      <div class="instrument">
+        <h2 id="current"></h2>
+        <div class="layer-controls">
+          <button id="layer-power" class="pill" aria-keyshortcuts="Enter"><kbd data-key="Enter">Enter</kbd><span>Включить</span></button>
+          <div class="stepper layer-volume" role="group" aria-label="Громкость выбранного слоя">
+            <button id="softer" aria-label="Сделать слой тише" aria-keyshortcuts="-" title="Тише на 5% · −" data-key="Minus">−</button>
+            <output id="level-readout" aria-label="Громкость слоя"></output>
+            <button id="louder" aria-label="Сделать слой громче" aria-keyshortcuts="+ =" title="Громче на 5% · +" data-key="Equal">+</button>
+          </div>
+        </div>
+        <button id="character" aria-haspopup="dialog" title="Характер игры · P">
+          <span>Характер игры</span><kbd class="deck-key" data-key="KeyP">P</kbd>
+          <strong id="character-name"></strong><i data-icon="down"></i>
+        </button>
+        <div class="field"><label for="tone">Тембр</label><span class="key-pair" title="Мягче или ярче"><kbd data-key="ArrowLeft">←</kbd><kbd data-key="ArrowRight">→</kbd></span><output id="toneOut" for="tone"></output></div>
+        <input type="range" min="0" max="100" id="tone">
+        <div id="qualities" class="scale"></div>
+        <div class="field">Движение<kbd class="deck-key" data-key="KeyD" title="Сменить направление">D</kbd></div>
+        <div id="motion" class="segmented" role="group" aria-label="Движение звука">
+          <button data-dir="-1" aria-label="Против часовой стрелки" title="Против часовой стрелки"><i data-icon="ccw"></i></button>
+          <button data-dir="0" aria-label="На месте" title="Остановить движение">На месте</button>
+          <button data-dir="1" aria-label="По часовой стрелке" title="По часовой стрелке"><i data-icon="cw"></i></button>
+        </div>
+        <div id="speed">
+          <div class="field"><label for="period">Один оборот</label><span class="key-pair" title="Изменить время оборота"><kbd data-key="BracketLeft">[</kbd><kbd data-key="BracketRight">]</kbd></span><output id="periodOut" for="period"></output></div>
+          <input type="range" min="5" max="90" value="24" id="period">
+        </div>
+      </div>
+      <div class="room">
+        <h2>Общий звук</h2>
+        <div class="field"><label for="space">Реверберация</label><output for="space" id="spaceOut"></output></div>
+        <input type="range" min="0" max="100" id="space">
+        <div class="scale"><span>Близко</span><span>Пещера</span></div>
+        <div class="tune">
+          <span>Основной тон</span>
+          <div class="stepper">
+            <button id="lower" title="На полтона ниже" aria-label="На полтона ниже"><i data-icon="minus"></i></button>
+            <output id="note">Ля</output>
+            <button id="higher" title="На полтона выше" aria-label="На полтона выше"><i data-icon="plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <div class="transport">
+      <button id="play" aria-label="Играть" title="Играть или остановить · Пробел"><i data-icon="play"></i></button>
+      <div><strong id="status">Играть</strong><time id="clock">00:00</time></div>
+      <kbd class="deck-key" data-key="Space">Пробел</kbd>
+      <canvas id="meter" width="184" height="46" aria-hidden="true"></canvas>
+    </div>
+    <div class="lesson-audio">
+      <div id="teacher-control"><button id="teacher-sounds" aria-haspopup="dialog" title="Послушать удары и выбрать звучание"><i data-icon="drum"></i>Образец<i data-icon="down"></i></button><input type="range" id="teacher-level" min="0" max="100" aria-label="Громкость образца"></div>
+      <div class="backing-control">
+        <button id="lesson-beat" role="switch" aria-label="Аккомпанемент" title="Аккомпанемент · R"><span class="switch"></span></button>
+        <button id="lesson-backing" title="Настроить аккомпанемент"><span><small>Аккомпанемент</small><span></span></span><i data-icon="down"></i></button>
+      </div>
+    </div>
+    <div class="pads" aria-label="Удары">
+      <button data-hit="0" title="Поющая чаша · Z"><i data-icon="bowl"></i>Чаша<kbd>Z</kbd></button>
+      <button data-hit="1" title="Гонг · X"><i data-icon="gong"></i>Гонг<kbd>X</kbd></button>
+      <button data-hit="2" title="Колокольчики · C"><i data-icon="bells"></i>Звон<kbd>C</kbd></button>
+      <div id="whirl-pad">
+        <button id="whirl" title="Вихрь · V" aria-pressed="false">
+          <i data-icon="whirl"></i><span>Вихрь</span><kbd>V</kbd>
+        </button>
+        <button id="whirl-settings" aria-label="Настроить вихрь" title="Настроить вихрь" aria-haspopup="dialog"><i data-icon="down"></i></button>
+      </div>
+    </div>
+    <div class="master">
+      <button class="quiet square" id="mute" title="Выключить звук" aria-label="Выключить звук"><i data-icon="volume"></i></button>
+      <input type="range" min="0" max="100" value="42" id="volume" aria-label="Общая громкость">
+      <output for="volume" id="volumeOut"></output>
+    </div>
+  </footer>
+  <dialog id="dialog" aria-labelledby="modalTitle">
+    <div class="dialogtop"><h2 id="modalTitle"></h2><button id="close" class="quiet square" aria-label="Закрыть"><i data-icon="close"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="key-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="voices.js"></script>
+  <script src="tanpura.js"></script>
+  <script src="textures.js"></script>
+  <script src="strikes.js"></script>
+  <script src="colors.js"></script>
+  <script src="listener.js"></script>
+  <script src="percussion.js"></script>
+  <script src="plucks.js"></script>
+  <script src="ensemble.js"></script>
+  <script src="band.js"></script>
+  <script src="wander.js"></script>
+  <script src="engine.js"></script>
+  <script src="orbit.js"></script>
+  <script src="whirl.js"></script>
+  <script src="chaos.js"></script>
+  <script src="character.js"></script>
+  <script src="hits.js"></script>
+  <script src="lessons.js"></script>
+  <script src="pace.js"></script>
+  <script src="comparison.js"></script>
+  <script src="coach.js"></script>
+  <script src="answer.js"></script>
+  <script src="playerdrum.js"></script>
+  <script src="player.js"></script>
+  <script src="placement.js"></script>
+  <script src="guide.js"></script>
+  <script src="app.js"></script>
+  <script src="sounds.js"></script>
+  <script src="keys.js"></script>
+</body>
+</html>

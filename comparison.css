@@ -1,0 +1,34 @@
+#dialog:has(#comparison){width:min(700px,95vw);padding-block:15px 20px;max-height:94dvh}
+#dialog:has(#comparison) .dialogtop{margin-bottom:6px}
+#comparison{margin-bottom:14px}
+#comparison .compare-pair,#comparison .compare-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#comparison [data-listen]{width:100%;display:block;border-radius:10px;color:var(--contact);--accent:var(--contact)}
+#comparison .compare-name{display:flex;align-items:center;font-size:17px;font-weight:600;gap:8px;min-height:38px}
+#comparison .mark{width:13px;height:13px}
+#comparison .compare-name i:last-child{padding:5px;border-radius:50%;margin-left:auto}
+#comparison canvas{display:block;width:100%;height:auto;border-radius:10px;
+  background:radial-gradient(ellipse at 38% 60%,#282632,#15141c 79%);box-shadow:inset 0 0 0 1px #ffffff18}
+#comparison [data-listen]:hover .compare-name i:last-child{background:#ffffff12}
+#comparison .sounding .compare-name i:last-child{background:var(--contact);color:var(--bg)}
+#comparison .sounding canvas{box-shadow:inset 0 0 0 3px var(--contact)}
+#comparison .compare-pair strong{display:block;color:var(--contact);margin-top:9px}
+#comparison .compare-pair p{margin:4px 0 0;font-size:14px;line-height:1.4;text-wrap:pretty}
+#comparison .compare-scrub{display:flex;flex-wrap:wrap;justify-content:space-between;margin:9px 0}
+#comparison .compare-scrub button{font-size:14px;height:27px;color:#c2bfc7}
+#comparison .compare-scrub .chosen{color:var(--gold)}
+#comparison .compare-scrub button:hover{color:var(--ink)}
+#comparison .compare-buttons button{font-size:15px}
+#comparison .compare-buttons svg{width:18px}
+@media(max-width:600px){
+  #dialog:has(#comparison){padding:12px}
+  #comparison .compare-pair,#comparison .compare-buttons{gap:10px}
+  #comparison .compare-name{font-size:15px;gap:5px}
+  #comparison .compare-name svg{width:17px}
+  #comparison .compare-buttons button{font-size:14px;gap:6px;padding:0 3px}
+  #comparison .compare-pair p{font-size:13px}
+}
+@media(max-width:365px){
+  #comparison .compare-name{font-size:13px;gap:4px;white-space:nowrap}
+  #comparison .compare-buttons button{font-size:13px;gap:4px}
+  #comparison .compare-buttons svg{width:14px}
+}

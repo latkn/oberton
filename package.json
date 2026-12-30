@@ -1,0 +1,15 @@
+{
+  "name": "oberton-djembe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Самоучитель джембе и пространственный музыкальный джем",
+  "scripts": {
+    "build": "node build.cjs",
+    "build:desktop": "node build.cjs --desktop",
+    "dev": "tauri dev",
+    "build:windows": "tauri build --bundles nsis"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}
